@@ -16,19 +16,40 @@
 6. Create with this body file:
 
    ```markdown
-   Adds the login form as the entry point for the auth flow.
+   Signing in today means waiting for an emailed link; people who check mail on another device give up. This adds an email and password form as the entry point of the auth flow.
 
-   ## What's included
+   Refs #12
 
-   - Login form with client-side validation (builds on #12)
+   ## Summary
 
-   ## Manual checklist
+   `routes/login.tsx` → `LoginForm` → `signIn()` (existing, `lib/auth/session.ts`). Reuses the field schema from `lib/auth/input.ts`; deletes nothing.
 
-   - [ ] Invalid credentials show the inline error, not a redirect
-   - [ ] Successful login lands on the dashboard
+   ## Evidence
+
+   - `login.test.tsx` covers invalid credentials and a successful sign-in, green on `a1b2c3d`.
+   - Gates (lint, types, tests, build) green on `a1b2c3d`.
+   - ![Login error state](./evidence/login-error.png)
+
+   ## Merge danger
+
+   Two-way door: a new route, no schema change. Touches access (sign-in).
+
+   ## Decisions
+
+   - Validation runs on the client and again in `signIn()`, which already owned it, rather than in a new route action.
+
+   ## Not in this change
+
+   - Password reset: #14 "auth: reset a forgotten password".
+
+   ## Agents
+
+   | Role | Model | Effort | Tool |
+   | --- | --- | --- | --- |
+   | Implementer | Claude Opus 5.5 | medium | Claude Code |
    ```
 
-   No `## Deviations from plan` — there was no spec to deviate from. No attribution footer.
+   Passed with `--attach ./evidence/login-error.png`. No attribution footer.
 
 ## Example 2: Branch name off-convention
 
