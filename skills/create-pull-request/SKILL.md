@@ -21,33 +21,33 @@ Default branch types, naming, and how PRs land live in [references/branch-naming
 
 ### Step 1: Read the current state
 
-Read the repo's default branch once (`gh repo view --json defaultBranchRef --jq .defaultBranchRef.name`, falling back to `git symbolic-ref --short refs/remotes/origin/HEAD` without `origin/`). That branch is the **base** from here on, unless the project's rules name another.
+Read the repo's default branch once (`gh repo view --json defaultBranchRef --jq .defaultBranchRef.name`, falling back to `git symbolic-ref --short refs/remotes/origin/HEAD` without `origin/`). That branch is the **base** from here on, unless the project's rules name another; both the default branch and `<base>` are protected.
 
 Run `git branch --show-current`, `git status --short`, and — when the branch tracks a remote — `git log origin/$(git branch --show-current)..HEAD --oneline`. Confirm PR tooling is available for Steps 6–7 (authenticated `gh`, or native PR create/read/edit tools when no `--attach` upload is needed).
 
 Route on what you find:
 
-- Protected (`<base>`) with local commits → Step 2 (transplant).
-- Protected (`<base>`) with no local commits → nothing to open a PR from; stop.
+- Protected branch (the default branch or `<base>`) with local commits → Step 2 (transplant).
+- Protected branch with no local commits → nothing to open a PR from; stop.
 - Named branch → Step 3.
 
 **Done when:** the base, current branch, its commits, and its working-tree state are known, and the route is picked.
 
 ### Step 2: Transplant commits off the protected branch
 
-Move the commits to a properly named branch and leave `<base>` clean:
+Move the commits to a properly named branch and leave the protected branch (`<protected>`) clean:
 
 1. Show the commits that will move.
 2. Ask for the branch type, scope, and a description (≤5 words) — or infer them from the commits and propose a compliant name.
 3. Confirm the proposed name, then `git checkout -b <branch-name>`.
-4. Confirm the reset explicitly — it discards those commits from local `<base>` — then `git checkout <base>` and `git reset --hard origin/<base>`.
+4. Confirm the reset explicitly — it discards those commits from local `<protected>` — then `git checkout <protected>` and `git reset --hard origin/<protected>`.
 5. Return to the new branch.
 
-**Done when:** the commits live on the new branch, `<base>` matches its remote, and both moves were confirmed beforehand.
+**Done when:** the commits live on the new branch, `<protected>` matches its remote, and both moves were confirmed beforehand.
 
 ### Step 3: Validate the branch name
 
-Check the current branch against the project's branch-naming rules, or the reference defaults when it defines none.
+Check the current branch against the project's branch-naming rules, using the reference defaults for anything they leave open.
 
 If it does not match, ask whether to rename it (`git branch -m <new-name>`) or start a fresh branch, and propose a compliant name either way.
 
