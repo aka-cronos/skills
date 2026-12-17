@@ -39,11 +39,11 @@ Move the commits to a properly named branch and leave the protected branch (`<pr
 
 1. Show the commits that will move.
 2. Ask for the branch type, scope, and a description (≤5 words) — or infer them from the commits and propose a compliant name.
-3. Confirm the proposed name, then `git checkout -b <branch-name>`.
+3. Confirm the proposed name, then `git checkout -b <branch-name>`. If `<protected>` differs from `<base>`, replay only the moved commits onto `<base>` (`git rebase --onto origin/<base> origin/<protected> <branch-name>`).
 4. Confirm the reset explicitly — it discards those commits from local `<protected>` — then `git checkout <protected>` and `git reset --hard origin/<protected>`.
 5. Return to the new branch.
 
-**Done when:** the commits live on the new branch, `<protected>` matches its remote, and both moves were confirmed beforehand.
+**Done when:** the commits live on the new branch (based on `<base>`), `<protected>` matches its remote, and both moves were confirmed beforehand.
 
 ### Step 3: Validate the branch name
 
