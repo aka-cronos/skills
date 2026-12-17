@@ -30,7 +30,7 @@
   - Each physical line ≤72 characters; wrap with indented continuation.
 - Footer (optional):
   - Breaking changes: `BREAKING CHANGE: description`
-  - Issue refs (`Ref: #123`, `Closes: #456`) — footer, not the subject.
+  - Put `Refs #123` in the footer. Omit closing keywords so verification can precede closure.
 
 ## Examples
 
