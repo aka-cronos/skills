@@ -13,10 +13,9 @@ Every commit is **atomic**: one logical concern, one message.
 
 ## Source of truth
 
-Commit policy — types, subject format, body rules, footers — lives in
-[references/commit-best-practices.md](references/commit-best-practices.md). Read it before
-drafting any message. If the project ships `.agents/rules/commit-best-practices.md` (or the
-Cursor adapter `.cursor/rules/commit-best-practices.mdc`), that file overrides these defaults.
+The project's own rules win: its steering files and commit config. These defaults cover what they leave open.
+
+Default commit policy — types, subject format, body rules, footers — lives in [references/commit-best-practices.md](references/commit-best-practices.md). Read it before drafting any message.
 
 ## Workflow
 
@@ -53,13 +52,11 @@ order. With a single group, one commit.
 
 ### Step 4: Draft the message(s)
 
-Subject: `type(scope): short summary`. Body when the *why* is not obvious from the diff:
-**bullets**, formatted per the commit policy.
+Follow the project's commit rules first; where they are silent, use `type(scope): short summary` and a **bullet** body when the *why* is not obvious from the diff, per the default policy.
 
-Ask a concise clarifying question when type, scope, or a split boundary is genuinely
-ambiguous.
+Ask a concise clarifying question when type, scope, or a split boundary is genuinely ambiguous.
 
-**Done when:** each commit candidate has a message that satisfies the policy file.
+**Done when:** each commit candidate satisfies the governing commit rules.
 
 ### Step 5: Run quality checks
 

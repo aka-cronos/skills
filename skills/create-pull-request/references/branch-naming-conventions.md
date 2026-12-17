@@ -2,9 +2,9 @@
 
 ## Enforce
 
-- `main` is the trunk. Work reaches it through a pull request.
-- Every branch type targets `main`. A leftover `develop` does not change the base.
-- Work PRs squash-merge onto `main`.
+- The repo's default branch is the trunk. Work reaches it through a pull request.
+- Every branch type targets the default branch. A leftover `develop` does not change the base.
+- Work PRs squash-merge onto the default branch.
 
 ## Branch Types
 
