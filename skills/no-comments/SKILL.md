@@ -21,8 +21,7 @@ runs in a separate agent.
 
 ## Scope
 
-Use the files or diff the caller names. Otherwise use the current diff against the base
-branch (default `main`), working tree included.
+Use the files or diff the caller names. Otherwise use the current diff against the repo's default branch, working tree included.
 
 ## Steps
 

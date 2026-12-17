@@ -13,5 +13,5 @@ npx skills@latest add aka-cronos/skills
 ## Skills
 
 - **commit-workflow** — commits staged changes as atomic Conventional Commits, one commit per concern.
-- **create-pull-request** — opens a pull request against main, transplanting commits off the trunk and enforcing the PR body format.
+- **create-pull-request** — opens a pull request against the repo's default branch, transplanting commits off the trunk and following the project's PR format (or a built-in default).
 - **no-comments** — hands a diff's comments to a fresh reviewer that deletes everything off a short keep list, then fixes the workarounds they excused at the root cause. User-invoked: type `/no-comments`. Adapted from [pstack](https://github.com/cursor/plugins/tree/main/pstack) (MIT).
