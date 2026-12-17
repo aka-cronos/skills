@@ -26,7 +26,7 @@ before proposing a name or opening a PR. If the project ships
 Run `git branch --show-current`, `git status --short`, and — when the branch tracks a remote —
 `git log origin/$(git branch --show-current)..HEAD --oneline`. Confirm PR tooling is available:
 authenticated `gh` (required for any local media upload), or native PR tools to create, read, and
-edit the pull request; re-check `gh` before Step 6 if media is captured later.
+edit the pull request; verify authenticated `gh` before any `--attach` upload.
 
 Route on what you find:
 
