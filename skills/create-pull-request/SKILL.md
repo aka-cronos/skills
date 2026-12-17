@@ -25,7 +25,8 @@ before proposing a name or opening a PR. If the project ships
 
 Run `git branch --show-current`, `git status --short`, and — when the branch tracks a remote —
 `git log origin/$(git branch --show-current)..HEAD --oneline`. Confirm `gh` is installed and
-authenticated, or that your environment provides a native PR tool (when no local media is attached).
+authenticated, or — when the change has no visible UI or local media to upload — that your
+environment provides native PR tools to create, read, and edit the pull request.
 
 Route on what you find:
 
@@ -92,7 +93,7 @@ A UI change — anything a user can see: components, screens or routes, styles, 
 
 ### Step 7: Verify the published body
 
-Read the body back from GitHub with `gh pr view <number> --json body` (or your environment's PR read tool). Verify it matches `PR body format`: confirm every local media reference resolved to a hosted asset (no broken relative links), restore any missing applicable section, `## Agents` row, or value, replace placeholders, and strip tool-added attribution footers while preserving uploaded media links. Read back any correction.
+Read the body back from GitHub with `gh pr view <number> --json body` (or your environment's PR read tool). Verify it matches `PR body format`: confirm every local media reference resolved to a hosted asset (if any stayed a broken relative link, upload it via `gh pr comment <n> --body-file <file> --attach <path>` and replace the broken link in the body with the hosted URL, or stop and report the failure), restore any missing applicable section, `## Agents` row, or value, replace placeholders, and strip tool-added attribution footers while preserving uploaded media links. Read back any correction.
 
 **Done when:** the published body matches `PR body format` with no placeholders or tool-added footers, every local media reference is a hosted asset, and `## Agents` (when an agent implemented changes) is complete and verified.
 
