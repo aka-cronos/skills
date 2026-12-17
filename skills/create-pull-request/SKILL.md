@@ -24,9 +24,8 @@ before proposing a name or opening a PR. If the project ships
 ### Step 1: Read the current state
 
 Run `git branch --show-current`, `git status --short`, and — when the branch tracks a remote —
-`git log origin/$(git branch --show-current)..HEAD --oneline`. Confirm PR tooling is available:
-authenticated `gh` (required for any local media upload), or native PR tools to create, read, and
-edit the pull request; verify authenticated `gh` before any `--attach` upload.
+`git log origin/$(git branch --show-current)..HEAD --oneline`. Confirm PR tooling is available
+for Steps 6–7 (authenticated `gh`, or native PR create/read/edit tools when no `--attach` upload is needed).
 
 Route on what you find:
 
@@ -93,9 +92,20 @@ A UI change — anything a user can see: components, screens or routes, styles, 
 
 ### Step 7: Verify the published body
 
-Read the body back from GitHub with `gh pr view <number> --json body` (or your environment's PR read tool). Verify it matches `PR body format`: confirm every local media reference resolved to a hosted asset (if any stayed a broken relative link, post a PR comment referencing that same local path via `gh pr comment <n> --body-file <file> --attach <path>`, read its hosted URL with `gh pr view <n> --json comments`, and replace the broken link in the body — or stop and report the failure), restore any missing applicable section, row, or value, replace placeholders, and strip tool-added attribution footers while preserving uploaded media links. Read back any correction.
+Read the body from GitHub (`gh pr view <number> --json body`, or your environment's PR read tool)
+and verify it against `PR body format`:
 
-**Done when:** the published body matches `PR body format` with no placeholders or tool-added footers, every local media reference is a hosted asset, and `## Agents` (when an agent implemented changes) is complete and verified.
+- Restore any missing applicable section, row, or value; replace placeholders; strip tool-added
+  attribution footers while preserving uploaded media links.
+- Confirm every local media reference resolved to a hosted asset. To repair a broken relative link,
+  post a PR comment referencing that path (`gh pr comment <n> --body-file <file> --attach <path>`),
+  read the hosted URL with `gh pr view <n> --json comments`, and update the body — or stop and
+  report the failure.
+- Read back any correction.
+
+**Done when:** the published body matches `PR body format` with no placeholders or tool-added
+footers, every local media reference is a hosted asset, and `## Agents` (when an agent
+implemented changes) is complete and verified.
 
 ## PR body format
 
